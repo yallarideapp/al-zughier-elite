@@ -439,39 +439,42 @@ body{font-variant-numeric:lining-nums}
 .pager a.key:hover::before{clip-path:inset(0)}
 .pager-run::before{display:none}
 
-/* the opening */
-.op-pale,.op-full{position:absolute;inset:0}
-.op-pale{background:#fff}.op-full{background:var(--accent);animation:rise 1.25s cubic-bezier(.5,.05,.3,1) .4s both}
-.opening img{position:absolute;inset:0;margin:auto;width:min(520px,84vw);height:auto}
-.is-leaving .op-pale{visibility:hidden}.is-leaving .op-full{animation:drain .75s cubic-bezier(.5,0,.6,1) both}
-@keyframes drain{from{clip-path:inset(0)}to{clip-path:inset(100% 0 0 0)}}
-
 /* ---------- the glass ---------- */
 .g0{background:#f5dfb8}.g1{background:#eae6bb}.g2{background:#f5dad8}.g3{background:#d6e2f1}.g4{background:#d9e7d3}.g5{background:#e3e0d8}
 .hero{position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr)}
-.hero-tint{position:absolute;inset:0;z-index:-2}.hero-tint.is-next{visibility:hidden;z-index:-1}.hero-tint.is-rising{visibility:visible}
+.hero-tint{position:absolute;inset:0;z-index:-2}.hero-tint.is-next{opacity:0;z-index:-1}
 .hero-words{display:grid;gap:10px;align-content:center;padding:16px var(--gap) 10px}
 .hero-text{max-width:42ch;font-size:clamp(16px,1.3vw,20px);line-height:1.7;color:#4b4531}
 .hero .btn-line{--over:#fff}
 .glasses{position:relative;height:clamp(320px,60vh,600px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(10px,2.4vw,40px);align-items:end;touch-action:pan-y;padding-inline:var(--gap)}
 .flask{position:relative;height:100%;min-height:0;max-height:100%;aspect-ratio:400/558}
-.stopper{position:absolute;top:0;left:50%;width:16%;aspect-ratio:1;margin-left:-8%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 7%,#ffffff55 9% 20%,transparent 22%),linear-gradient(150deg,#a49a72,#5f583e 70%);box-shadow:inset 0 0 0 1.5px #ffffff66}
-.flask-in,.glass-line{position:absolute;left:0;top:11.47%;width:100%;height:88.53%}
-.flask-in{background:#ffffff8c;clip-path:polygon(63.50% 0.00%,63.50% 1.62%,61.75% 3.64%,61.75% 8.10%,62.31% 9.41%,63.87% 10.44%,66.27% 11.24%,69.33% 11.86%,72.90% 12.34%,76.80% 12.74%,80.88% 13.11%,84.95% 13.49%,88.85% 13.95%,92.42% 14.52%,95.48% 15.27%,97.88% 16.23%,99.44% 17.47%,100.00% 19.03%,100.00% 95.14%,99.88% 96.09%,99.54% 97.00%,98.99% 97.84%,98.24% 98.58%,97.33% 99.18%,96.30% 99.63%,95.17% 99.91%,94.00% 100.00%,6.00% 100.00%,4.83% 99.91%,3.70% 99.63%,2.67% 99.18%,1.76% 98.58%,1.01% 97.84%,0.46% 97.00%,0.12% 96.09%,0.00% 95.14%,0.00% 19.03%,0.56% 17.47%,2.12% 16.23%,4.52% 15.27%,7.58% 14.52%,11.15% 13.95%,15.05% 13.49%,19.12% 13.11%,23.20% 12.74%,27.10% 12.34%,30.67% 11.86%,33.73% 11.24%,36.13% 10.44%,37.69% 9.41%,38.25% 8.10%,38.25% 3.64%,36.50% 1.62%,36.50% 0.00%)}
-.glass-line{fill:none;stroke:#fff;stroke-width:3px;overflow:visible}
-.pour{position:absolute;inset:0}.pour.is-next{visibility:hidden}.pour.is-rising{visibility:visible}
-/* the piece stands whole in the square body of the flask; the glass above it stays clear */
-.pour a{display:block;position:relative;width:100%;height:100%}
-.pour img{display:block;position:absolute;inset:auto 0 0 0;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
-.wave{position:absolute;left:0;top:-14px;width:170%;max-width:none;height:22px;opacity:0;fill:#fff}
+/* What fills it. .pour is the square body of the glass; the glass above it stays clear, and the piece stands in it whole.
+   .pour-level is the level that rises, .pour-pic goes the other way by the same amount, so the photo stands still while
+   it is uncovered. Both are plain moves, which a phone draws without stopping; a clip-path here did stop. */
+.pour{position:absolute;inset:auto 0 0 0;aspect-ratio:1;color:#e6c687}
+.pour.is-next{visibility:hidden}.pour.is-rising{visibility:visible;z-index:1}
+.pour-level,.pour-cut,.pour-pic{position:absolute;inset:0}
+.pour-cut{overflow:hidden;background:#faf0df}
+.is-rising :is(.pour-level,.pour-pic){will-change:transform}
+.pour.is-empty .pour-level{visibility:hidden}
+.pour a{display:block;width:100%;height:100%}
+.pour img{display:block;width:100%;height:100%;object-fit:contain}
+.crest{display:none;position:absolute;inset:0;pointer-events:none}.is-rising .crest{display:block}
+.crest::after{content:'';position:absolute;inset:-1px 0 auto;height:26%;background:linear-gradient(currentColor,transparent)}
+.p1 .pour-cut{background:#f6f4e0}.p2 .pour-cut{background:#fbeeed}.p3 .pour-cut{background:#edf2f9}.p4 .pour-cut{background:#eef4eb}.p5 .pour-cut{background:#f2f1ed}
+/* A photo that is still on its way: the glass is being filled meanwhile, instead of standing there empty. */
+.brew{position:absolute;inset:auto 0 0 0;aspect-ratio:1;color:#e6c687;opacity:0;transform:translateY(100%);transition:opacity .4s}
+.brew::after{content:'';position:absolute;inset:0;background:currentColor}
+.is-waiting>.flask-in>.brew{opacity:.82;transform:translateY(56%);animation:brew 7s cubic-bezier(.12,.6,.2,1)}
+@keyframes brew{from{transform:translateY(103%)}}
 .scale{position:absolute;right:-17px;top:30%;bottom:8%;width:9px;background:repeating-linear-gradient(0deg,var(--accent) 0 1.5px,transparent 1.5px 10%)}
 .scale-mark{position:absolute;right:-1px;width:18px;height:4px;margin-bottom:-2px;border-radius:2px;background:var(--edge);transition:bottom 1.25s var(--ease)}
 .side{position:relative;align-self:end;width:100%;max-width:150px;cursor:pointer}
-.side span{display:block;overflow:hidden;background:#ffffff70;box-shadow:inset 0 0 0 2px #fff}
+.side span{display:block;position:relative;overflow:hidden;background:#ffffff70;box-shadow:inset 0 0 0 2px #fff}
 .side-prev{justify-self:end}.side-next{justify-self:start}
 .side-prev span{aspect-ratio:.5;border-radius:44% 44% 20% 20%/16% 16% 9% 9%}
 .side-next span{aspect-ratio:.86;border-radius:46% 46% 34% 34%/40% 40% 30% 30%}
-.side img{width:100%;height:100%;object-fit:cover;clip-path:inset(26% 0 0 0)}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(26% 0 0 0)}
 @media(hover:hover){.side:hover img{clip-path:inset(0);transition:clip-path .7s var(--ease)}}
 .sign{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding-inline:var(--gap)}
 .sign-in{display:grid;line-height:1.5}.sign-in b[dir]{font-weight:600;font-size:clamp(16px,1.25vw,19px)}
